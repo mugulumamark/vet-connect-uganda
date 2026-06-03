@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Vet Dashboard{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header">
+    <div><h1>{{ vet }}</h1><p class="muted">{{ vet.specialization }}</p></div>
+    <a href="{% url 'vet_schedule_manage' %}" class="btn-outline">Manage Schedule</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><strong>{{ today_appts.count }}</strong><span>Today</span></div>
+    <div class="stat-card"><strong>{{ pending.count }}</strong><span>Pending</span></div>
+    <div class="stat-card"><strong>{{ upcoming.count }}</strong><span>Upcoming</span></div>
+  </div>
+  {% if pending %}
+  <div>
+    <h2>Pending Approvals</h2>
+    {% for a in pending %}
+    <div class="list-item alert-pending">
+      <div><strong>{{ a.pet.name }}</strong> ({{ a.pet.species }}) owned by {{ a.pet.owner }}</div>
+      <div class="muted">{{ a.date }} at {{ a.time|time:"H:i" }} &middot; {{ a.get_reason_display }}</div>
+      {% if a.notes %}<div class="muted">Note: {{ a.notes }}</div>{% endif %}
+      <div class="item-actions">
+        <a href="{% url 'approve_appointment' a.pk %}" class="btn-sm btn-success">Approve</a>
+        <a href="{% url 'reject_appointment' a.pk %}" class="btn-sm btn-danger-sm" onclick="return confirm('Reject this appointment?')">Reject</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <h2>Today's Appointments ({{ today }})</h2>
+  {% for a in today_appts %}
+  <div class="list-item">
+    <div><strong>{{ a.pet.name }}</strong> &middot; {{ a.pet.species }}</div>
+    <div class="muted">{{ a.time|time:"H:i" }} &middot; {{ a.get_reason_display }}</div>
+    <div class="muted">Owner: {{ a.pet.owner }}</div>
+    {% if not a.medical_record %}
+    <a href="{% url 'complete_appointment' a.pk %}" class="btn-sm btn-success">Complete & Record</a>
+    {% else %}<span class="badge badge-completed">Recorded</span>{% endif %}
+  </div>
+  {% empty %}<p class="muted">No appointments today.</p>{% endfor %}
+</div>
+{% endblock %}

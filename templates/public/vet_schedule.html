@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Vet Schedules{% endblock %}
+{% block content %}
+<div class="page">
+  <h1>Veterinarian Schedules</h1>
+  <p class="muted">Find out when your preferred vet is available.</p>
+  <div class="card-grid">
+    {% for vet in vets %}
+    <div class="card">
+      <h3>{{ vet }}</h3>
+      <p class="muted">{{ vet.specialization }}</p>
+      {% if vet.phone %}<p>📞 {{ vet.phone }}</p>{% endif %}
+      {% if vet.bio %}<p>{{ vet.bio }}</p>{% endif %}
+      <h4>Available Hours</h4>
+      {% for s in vet.schedules.all %}
+        <p>{{ s.get_day_of_week_display }}: {{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}</p>
+      {% empty %}<p class="muted">Schedule not posted.</p>{% endfor %}
+    </div>
+    {% empty %}<p class="muted">No vets registered yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

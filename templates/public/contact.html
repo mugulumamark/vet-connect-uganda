@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Contact & Feedback{% endblock %}
+{% block content %}
+<div class="page narrow">
+  <h1>Contact Us</h1>
+  <p class="muted">Questions, complaints, or suggestions? We'd love to hear from you.</p>
+  <div class="form-card">
+    <form method="post">{% csrf_token %}
+      {% for field in form %}
+        <div class="form-group"><label>{{ field.label }}</label>{{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}</div>
+      {% endfor %}
+      <button type="submit" class="btn-primary full-width">Send Message</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

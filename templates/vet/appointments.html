@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}All Appointments{% endblock %}
+{% block content %}
+<div class="page">
+  <h1>All My Appointments</h1>
+  <table class="table">
+    <thead><tr><th>Pet</th><th>Owner</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.pet.name }} ({{ a.pet.species }})</td>
+      <td>{{ a.pet.owner }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time|time:"H:i" }}</td>
+      <td>{{ a.get_reason_display }}</td>
+      <td><span class="badge badge-{{ a.status }}">{{ a.get_status_display }}</span></td>
+      <td>
+        {% if a.status == 'pending' %}
+          <a href="{% url 'approve_appointment' a.pk %}" class="btn-sm btn-success">Approve</a>
+          <a href="{% url 'reject_appointment' a.pk %}" class="btn-sm btn-danger-sm">Reject</a>
+        {% elif a.status == 'approved' %}
+          <a href="{% url 'complete_appointment' a.pk %}" class="btn-sm">Complete</a>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% empty %}<tr><td colspan="7" class="muted center">No appointments.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

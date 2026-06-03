@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="page narrow">
+  <h1>Book an Appointment</h1>
+  <div class="form-card">
+    <form method="post">{% csrf_token %}
+      {% for field in form %}
+        <div class="form-group"><label>{{ field.label }}</label>{{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}</div>
+      {% endfor %}
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Book Appointment</button>
+        <a href="{% url 'owner_dashboard' %}" class="btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+  <div class="info-box">
+    <h3>Available Vets</h3>
+    {% for vet in vets %}
+    <p><strong>{{ vet }}</strong> — {{ vet.specialization }}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

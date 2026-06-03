@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Complete Appointment{% endblock %}
+{% block content %}
+<div class="page narrow">
+  <h1>Complete Appointment</h1>
+  <div class="info-box">
+    <p><strong>Pet:</strong> {{ appt.pet.name }} ({{ appt.pet.species }})</p>
+    <p><strong>Owner:</strong> {{ appt.pet.owner }}</p>
+    <p><strong>Date:</strong> {{ appt.date }} at {{ appt.time|time:"H:i" }}</p>
+    <p><strong>Reason:</strong> {{ appt.get_reason_display }}</p>
+    {% if appt.notes %}<p><strong>Owner Notes:</strong> {{ appt.notes }}</p>{% endif %}
+  </div>
+  <div class="form-card">
+    <h3>Medical Record</h3>
+    <form method="post">{% csrf_token %}
+      {% for field in form %}
+        <div class="form-group"><label>{{ field.label }}</label>{{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}</div>
+      {% endfor %}
+      <div class="form-group">
+        <label>Vet Notes (internal)</label>
+        <textarea name="vet_notes" rows="2" class="form-control"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Save Record & Complete</button>
+        <a href="{% url 'vet_dashboard' %}" class="btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

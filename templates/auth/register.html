@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Register — VetConnect Uganda{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Create Your Account</h2>
+    <p class="muted">Register as a pet owner to book appointments.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn-primary full-width">Create Account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+  </div>
+</div>
+{% endblock %}

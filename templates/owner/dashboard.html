@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard — VetConnect{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header">
+    <div><h1>Welcome, {{ owner.user.first_name }}!</h1><p class="muted">Manage your pets and appointments</p></div>
+    <a href="{% url 'book_appointment' %}" class="btn-primary">+ Book Appointment</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><strong>{{ pets.count }}</strong><span>My Pets</span></div>
+    <div class="stat-card"><strong>{{ upcoming.count }}</strong><span>Upcoming</span></div>
+    <div class="stat-card"><strong>{{ recent_records.count }}</strong><span>Records</span></div>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="section-header"><h2>My Pets</h2><a href="{% url 'pet_add' %}" class="btn-sm">+ Add Pet</a></div>
+      {% for pet in pets %}
+      <div class="list-item">
+        <div><strong>{{ pet.name }}</strong> <span class="badge">{{ pet.species }}</span></div>
+        <div class="muted">{{ pet.breed }} &middot; {{ pet.age_display }}</div>
+        <div class="item-actions">
+          <a href="{% url 'pet_detail' pet.pk %}">View</a>
+          <a href="{% url 'pet_edit' pet.pk %}">Edit</a>
+        </div>
+      </div>
+      {% empty %}<p class="muted">No pets yet. <a href="{% url 'pet_add' %}">Add your first pet</a>.</p>{% endfor %}
+    </div>
+    <div>
+      <div class="section-header"><h2>Upcoming Appointments</h2><a href="{% url 'my_appointments' %}" class="btn-sm">View all</a></div>
+      {% for appt in upcoming %}
+      <div class="list-item">
+        <div><strong>{{ appt.pet.name }}</strong> with {{ appt.vet }}</div>
+        <div class="muted">{{ appt.date }} at {{ appt.time|time:"H:i" }}</div>
+        <span class="badge badge-{{ appt.status }}">{{ appt.get_status_display }}</span>
+      </div>
+      {% empty %}<p class="muted">No upcoming appointments. <a href="{% url 'book_appointment' %}">Book one</a>.</p>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="section-header"><h2>Recent Medical Records</h2><a href="{% url 'medical_history' %}" class="btn-sm">View all</a></div>
+    <table class="table">
+      <thead><tr><th>Pet</th><th>Date</th><th>Vet</th><th>Diagnosis</th></tr></thead>
+      <tbody>
+      {% for r in recent_records %}
+        <tr><td>{{ r.pet.name }}</td><td>{{ r.date }}</td><td>{{ r.vet }}</td><td>{{ r.diagnosis|truncatewords:10 }}</td></tr>
+      {% empty %}
+        <tr><td colspan="4" class="muted center">No medical records yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

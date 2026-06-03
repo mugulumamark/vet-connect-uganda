@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}My Pets{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header"><h1>My Pets</h1><a href="{% url 'pet_add' %}" class="btn-primary">+ Add Pet</a></div>
+  <div class="card-grid">
+    {% for pet in pets %}
+    <div class="card">
+      <div class="pet-icon">{% if pet.species == 'dog' %}🐕{% elif pet.species == 'cat' %}🐈{% elif pet.species == 'bird' %}🐦{% elif pet.species == 'cow' %}🐄{% elif pet.species == 'goat' %}🐐{% else %}🐾{% endif %}</div>
+      <h3>{{ pet.name }}</h3>
+      <p><span class="badge">{{ pet.species }}</span> {{ pet.breed }}</p>
+      <p class="muted">Age: {{ pet.age_display }} &middot; {{ pet.gender }}</p>
+      {% if pet.weight_kg %}<p>Weight: {{ pet.weight_kg }} kg</p>{% endif %}
+      <div class="card-actions">
+        <a href="{% url 'pet_detail' pet.pk %}" class="btn-sm">Records</a>
+        <a href="{% url 'pet_edit' pet.pk %}" class="btn-sm">Edit</a>
+        <a href="{% url 'pet_delete' pet.pk %}" class="btn-sm btn-danger-sm">Delete</a>
+      </div>
+    </div>
+    {% empty %}<p class="muted">No pets yet. <a href="{% url 'pet_add' %}">Add your first pet</a>.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

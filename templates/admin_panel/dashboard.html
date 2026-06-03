@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page">
+  <h1>Admin Dashboard</h1>
+  <div class="stats-row">
+    <div class="stat-card"><strong>{{ stats.total_owners }}</strong><span>Pet Owners</span></div>
+    <div class="stat-card"><strong>{{ stats.total_vets }}</strong><span>Vets</span></div>
+    <div class="stat-card"><strong>{{ stats.total_pets }}</strong><span>Pets</span></div>
+    <div class="stat-card"><strong>{{ stats.total_appointments }}</strong><span>Appointments</span></div>
+    <div class="stat-card warn"><strong>{{ stats.pending }}</strong><span>Pending</span></div>
+    <div class="stat-card success"><strong>{{ stats.completed }}</strong><span>Completed</span></div>
+    <div class="stat-card warn"><strong>{{ stats.feedback }}</strong><span>Unresolved Feedback</span></div>
+  </div>
+  <div class="admin-nav">
+    <a href="{% url 'admin_users' %}" class="admin-link">👥 Manage Users</a>
+    <a href="{% url 'admin_appointments' %}" class="admin-link">📅 All Appointments</a>
+    <a href="{% url 'admin_medical_records' %}" class="admin-link">📋 Medical Records</a>
+    <a href="{% url 'admin_feedback' %}" class="admin-link">💬 Feedback</a>
+    <a href="{% url 'admin:index' %}" class="admin-link">⚙️ Django Admin</a>
+  </div>
+  <h2>Recent Appointments</h2>
+  <table class="table">
+    <thead><tr><th>Pet</th><th>Owner</th><th>Vet</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in recent_appointments %}
+      <tr><td>{{ a.pet.name }}</td><td>{{ a.pet.owner }}</td><td>{{ a.vet }}</td><td>{{ a.date }}</td>
+      <td><span class="badge badge-{{ a.status }}">{{ a.get_status_display }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <h2>Recent Feedback</h2>
+  {% for f in recent_feedback %}
+  <div class="list-item"><div><strong>{{ f.name }}</strong> &middot; {{ f.get_subject_display }}</div>
+  <div class="muted">{{ f.message|truncatewords:15 }}</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

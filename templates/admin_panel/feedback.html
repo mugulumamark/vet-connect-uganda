@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<div class="page">
+  <h1>Customer Feedback</h1>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for f in feedbacks %}
+    <tr>
+      <td>{{ f.name }}</td><td>{{ f.email }}</td>
+      <td>{{ f.get_subject_display }}</td>
+      <td>{{ f.message|truncatewords:12 }}</td>
+      <td>{{ f.submitted_at|date:"Y-m-d" }}</td>
+      <td>{% if f.is_resolved %}<span class="badge badge-approved">Resolved</span>{% else %}<span class="badge badge-pending">Open</span>{% endif %}</td>
+      <td>{% if not f.is_resolved %}<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="feedback_id" value="{{ f.pk }}"><button type="submit" class="btn-sm btn-success">Resolve</button></form>{% else %}—{% endif %}</td>
+    </tr>
+    {% empty %}<tr><td colspan="7" class="muted center">No feedback yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

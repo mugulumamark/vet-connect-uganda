@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="page">
+  <h1>System Users</h1>
+  <h2>Pet Owners ({{ owners.count }})</h2>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Pets</th><th>Registered</th></tr></thead>
+    <tbody>
+    {% for o in owners %}
+      <tr><td>{{ o.user.get_full_name }}</td><td>{{ o.user.username }}</td><td>{{ o.user.email }}</td><td>{{ o.phone }}</td><td>{{ o.pet_count }}</td><td>{{ o.date_registered|date:"Y-m-d" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <h2>Veterinarians ({{ vets.count }})</h2>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Username</th><th>Specialization</th><th>Phone</th><th>Available</th></tr></thead>
+    <tbody>
+    {% for v in vets %}
+      <tr><td>{{ v }}</td><td>{{ v.user.username }}</td><td>{{ v.specialization }}</td><td>{{ v.phone }}</td>
+      <td>{% if v.is_available %}<span class="badge badge-approved">Yes</span>{% else %}<span class="badge badge-cancelled">No</span>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

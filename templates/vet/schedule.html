@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My Schedule{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header"><h1>My Weekly Schedule</h1></div>
+  <div class="two-col">
+    <div>
+      <h2>Current Schedule</h2>
+      {% for s in schedules %}
+      <div class="list-item">
+        <div><strong>{{ s.get_day_of_week_display }}</strong></div>
+        <div class="muted">{{ s.start_time|time:"H:i" }} — {{ s.end_time|time:"H:i" }} &middot; Max {{ s.max_appointments }} appointments</div>
+        <a href="{% url 'vet_schedule_delete' s.pk %}" class="btn-sm btn-danger-sm" onclick="return confirm('Remove slot?')">Remove</a>
+      </div>
+      {% empty %}<p class="muted">No schedule set yet.</p>{% endfor %}
+    </div>
+    <div>
+      <h2>Add Time Slot</h2>
+      <div class="form-card">
+        <form method="post">{% csrf_token %}
+          {% for field in form %}
+            <div class="form-group"><label>{{ field.label }}</label>{{ field }}</div>
+          {% endfor %}
+          <button type="submit" class="btn-primary">Add Slot</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
