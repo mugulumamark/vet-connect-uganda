@@ -4,7 +4,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-vetconnect-uganda-2026-change-in-production'
 DEBUG = False
-ALLOWED_HOSTS = ["mugulumamark.pythonanywhere.com"]
+
+ALLOWED_HOSTS = [
+    "mugulumamark.pythonanywhere.com",
+    "127.0.0.1",
+    "localhost",
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',

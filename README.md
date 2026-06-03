@@ -78,13 +78,8 @@ vetconnect/
 ├── static/css/
 │   └── style.css
 ├── db.sqlite3          # Auto-created database
-├── REPORT_TEMPLATE.md  # Your assignment report (fill in screenshots)
+
 └── manage.py
 ```
 
-## Deployment (PythonAnywhere — free)
-1. Create account at pythonanywhere.com
-2. Upload your zipped project
-3. Set up a Web App with Django
-4. Run migrations on their console
-5. Submit the URL in your assignment
+
